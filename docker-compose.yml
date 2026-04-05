@@ -1,0 +1,11 @@
+services:
+  uk-hygiene-bot:
+    build: .
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /app/data/fhrs.sqlite3
+      DATA_DIR: /app/data
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
